@@ -13,7 +13,7 @@ export function PopularDestinations() {
     <section dir={dir} className="mx-3 mt-10 sm:mx-4 lg:mx-10">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-xl font-bold sm:text-2xl">{t('popularDestinations')}</h2>
-        <Link href={routes.destinations} prefetch className="shrink-0 text-xs font-semibold text-accent">
+        <Link href={routes.destinations} prefetch className="shrink-0 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-accent/20">
           {t('viewAll')}
         </Link>
       </div>

@@ -9,12 +9,12 @@ export function Logo() {
     <Link
       href={routes.home}
       className="flex items-center shrink-0"
-      aria-label="EgyptGo"
+      aria-label="Travel Expedation"
     >
       <span className="relative h-16 w-24 shrink-0">
         <Image
           src="/assets/logo-invoice.png"
-          alt="EgyptGo"
+          alt="Travel Expedation"
           fill
           sizes="96px"
           priority

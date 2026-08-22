@@ -2,12 +2,11 @@ import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { AppProviders } from '@/providers/AppProviders'
-import { Topbar } from '@/components/layout/Topbar'
-import { Footer } from '@/components/layout/Footer'
+import { AppChrome } from '@/components/layout/AppChrome'
 
 export const metadata: Metadata = {
-  title: 'EgyptGo — Discover the timeless wonders of Egypt',
-  description: 'Book unforgettable tours, hotels, guides and experiences across Egypt with EgyptGo.',
+  title: 'Travel Expedation — Discover Egypt',
+  description: 'Book unforgettable tours, hotels, guides and experiences across Egypt with Travel Expedation.',
   icons: {
     icon: [
       { url: '/icons/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
@@ -31,11 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className="bg-background">
       <body className="font-sans antialiased">
         <AppProviders>
-          <div className="flex min-h-screen flex-col bg-background text-foreground">
-            <Topbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          <AppChrome>{children}</AppChrome>
         </AppProviders>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

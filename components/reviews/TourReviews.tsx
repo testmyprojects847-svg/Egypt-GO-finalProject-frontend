@@ -28,7 +28,7 @@ export function TourReviews({ tourId }: { tourId: string }) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span className="truncate">{review.name}</span>
-                  <span className="shrink-0 text-accent">{'★'.repeat(review.rating)}</span>
+                  <span aria-label={`${review.rating} out of 5 stars`} className="shrink-0 text-rating">{'★'.repeat(review.rating)}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{review.text}</p>
               </div>

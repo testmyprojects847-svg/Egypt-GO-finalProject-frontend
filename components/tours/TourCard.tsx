@@ -34,7 +34,7 @@ export function TourCard({ tour }: { tour: Tour }) {
           onClick={() => toggle(tour.id)}
           className="absolute end-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-card/90 text-primary shadow-sm"
         >
-          <Heart className={`size-4 ${isFavorite(tour.id) ? 'fill-accent text-accent' : ''}`} />
+          <Heart className={`size-4 ${isFavorite(tour.id) ? 'fill-favorite text-favorite' : 'text-favorite'}`} />
         </button>
       </div>
       <Link href={routes.tour(tour.id)} prefetch className="flex flex-1 flex-col gap-2 p-4">
@@ -45,7 +45,7 @@ export function TourCard({ tour }: { tour: Tour }) {
         </p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium">
-            <Star className="size-3 shrink-0 fill-gold text-gold" />
+            <Star aria-hidden="true" className="size-3 shrink-0 fill-rating text-rating" />
             {tour.rating} <span className="text-muted-foreground">({tour.reviews})</span>
           </span>
           <span className="flex shrink-0 items-center gap-1.5 text-base font-bold">
