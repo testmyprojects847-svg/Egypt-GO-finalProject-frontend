@@ -5,29 +5,36 @@ import { Check } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useLanguage } from '@/hooks/useLanguage'
 import { formatDate } from '@/lib/utils'
+import { ImagePicker } from '@/components/forms/ImagePicker'
 
 export function ProfileForm() {
   const { t, locale } = useLanguage()
   const { user, updateProfile } = useAuth()
   const [name, setName] = useState(user?.name ?? '')
   const [phone, setPhone] = useState(user?.phone ?? '')
+  const [avatar, setAvatar] = useState(user?.avatar ?? '')
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     setName(user?.name ?? '')
     setPhone(user?.phone ?? '')
+    setAvatar(user?.avatar ?? '')
   }, [user])
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
     if (!name.trim()) return
-    updateProfile({ name: name.trim(), phone: phone.trim() })
+    updateProfile({ name: name.trim(), phone: phone.trim(), avatar })
     setSaved(true)
     window.setTimeout(() => setSaved(false), 2500)
   }
 
   return (
     <form onSubmit={submit} className="space-y-4">
+      <div className="mb-4 max-w-sm">
+        <ImagePicker value={avatar} onChange={setAvatar} label="Profile photo" className="min-h-40" />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block space-y-1.5">
           <span className="text-xs font-semibold text-muted-foreground">{t('fullName')}</span>

@@ -5,6 +5,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { tourService } from '@/services/tours/tourService'
 import { guideService } from '@/services/guides/guideService'
+import { ImagePicker } from '@/components/forms/ImagePicker'
 import type { ItineraryDay, Tour } from '@/types'
 
 const input = 'rounded-xl border border-input bg-background px-3 py-3 text-sm outline-none focus:ring-2 focus:ring-ring'
@@ -87,18 +88,7 @@ export function TourForm({
   return (
     <form onSubmit={submit} className="flex flex-col gap-6">
       <div className="grid gap-4 lg:grid-cols-[1fr_1.5fr]">
-        <label className="flex min-h-48 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-border bg-muted/40 text-center">
-          <span className="rounded-full bg-secondary p-3">
-            <Plus />
-          </span>
-          <span className="text-sm font-semibold">Cover image &amp; gallery</span>
-          <span className="text-xs text-muted-foreground">Use an image URL to keep it in existing storage</span>
-          <input
-            value={String(form.image ?? '')}
-            onChange={(e) => set('image', e.target.value)}
-            className="mx-4 w-[calc(100%-2rem)] rounded-lg border border-input bg-background px-3 py-2 text-xs"
-          />
-        </label>
+        <ImagePicker value={form.image} onChange={(value) => set('image', value)} label="Cover image" />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="English title" required>
